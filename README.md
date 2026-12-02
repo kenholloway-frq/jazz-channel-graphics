@@ -68,14 +68,32 @@ It prints what it wrote and anything it left out. Don't paste the token into any
 
 ## Publishing (needed before Studio can use it)
 
-Studio loads HTML overlays from an HTTPS address, so the `site` folder has to be hosted. This uses GitHub Pages:
+Studio loads HTML overlays from an HTTPS address, so the `site` folder has to be hosted. It's on GitHub Pages, in the
+public repository `kenholloway-frq/jazz-channel-graphics`. The facts are public; the Airtable token never will be.
 
-1. Create a GitHub repository and push this folder to it. The facts become public, but the token doesn't.
-2. Add the secrets in the repository's Settings > Secrets and variables > Actions:
+| What | Address |
+|---|---|
+| The graphic (enter this in Studio) | `https://kenholloway-frq.github.io/jazz-channel-graphics/jazz-fact-card.html` |
+| Demo over a stand-in picture | `https://kenholloway-frq.github.io/jazz-channel-graphics/demo.html` |
+| The facts it reads | `https://kenholloway-frq.github.io/jazz-channel-graphics/data.json` |
+
+**Right now** Pages serves the `gh-pages` branch, a copy of `site/`. After changing anything in `site/`, publish it
+again from this folder:
+
+```bash
+git subtree split --prefix site -b gh-pages && git push origin gh-pages
+```
+
+**To switch on the 15-minute Airtable sync:**
+1. Give the GitHub login permission to publish scheduled jobs. This opens a browser page to approve:
+   `gh auth refresh -h github.com -s workflow`
+2. Commit and push `.github/workflows/airtable-sync.yml`. It's in this folder but not in the repository yet.
+3. Add the secrets in the repository's Settings > Secrets and variables > Actions:
    - `AIRTABLE_TOKEN`
    - `AIRTABLE_BASE`
-3. Turn on Pages: Settings > Pages > Source: **GitHub Actions**.
-4. The job runs on every push, every 15 minutes, and on demand from the Actions tab (Run workflow).
+4. Switch Pages to the job: Settings > Pages > Source: **GitHub Actions**.
+
+From then on, the job runs on every push, every 15 minutes, and on demand from the Actions tab (Run workflow).
 
 For production, Frequency-owned hosting (S3 + CloudFront) would replace GitHub. The sync script works the same there.
 

@@ -59,8 +59,9 @@ Airtable (Facts table)  --every 15 min-->  data.json on the website  --read on e
 
 ## Trying the sync on this Mac
 
+Run it from this folder:
+
 ```bash
-# from this folder
 AIRTABLE_TOKEN=pat... AIRTABLE_BASE=app... python3 sync/airtable_sync.py
 ```
 

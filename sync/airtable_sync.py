@@ -65,7 +65,9 @@ def fetch_records(token, base, table, view):
                 page = json.load(r)
         except urllib.error.HTTPError as e:
             detail = e.read().decode("utf-8", "replace")[:300]
-            hint = {401: "the token is wrong or expired", 403: "the token can't read this base (check its scopes and access)",
+            hint = {401: "the token is wrong or expired",
+                    403: "either there's no table called '{}' in this base (set AIRTABLE_TABLE to its real name), or the token "
+                         "lacks the data.records:read scope or access to this base".format(table),
                     404: "the base id or table name is wrong", 429: "Airtable rate limit, try again shortly"}.get(e.code, "")
             raise SystemExit("Airtable answered {} {}: {}".format(e.code, hint, detail))
         except urllib.error.URLError as e:

@@ -1,0 +1,17 @@
+{
+  "jazz": {
+    "facts": [
+      {
+        "subject": "Ellington Orchestra at Newport",
+        "year": "1959",
+        "fact": "In 1956 the Duke Ellington Orchestra played Newport, and Paul Gonsalves took twenty-seven straight choruses on Diminuendo and Crescendo in Blue while the crowd went wild!"
+      },
+      {
+        "subject": "Art Blakey",
+        "year": "",
+        "fact": "He led the Jazz Messengers for more than 35 years."
+      }
+    ]
+  },
+  "_note": "Test copy: the longest subject and fact the sync allows (32 and 170 characters), and a one-line fact. Not for air."
+}

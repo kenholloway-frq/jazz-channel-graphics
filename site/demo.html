@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Jazz note demo</title>
+<!-- The card over a stand-in picture (a dim stage), playing on a loop through every fact. Not for Studio. -->
+<style>
+  html, body { margin: 0; height: 100%; background: #000; }
+  .tv { position: relative; width: 100vw; height: 56.25vw; max-height: 100vh; max-width: 177.78vh; margin: auto; overflow: hidden;
+    background:
+      radial-gradient(ellipse 30% 55% at 62% 30%, rgba(255,196,120,.38), transparent 70%),
+      radial-gradient(ellipse 22% 40% at 28% 22%, rgba(120,150,255,.20), transparent 70%),
+      linear-gradient(180deg, #2a1d22 0%, #120d12 55%, #070507 100%); }
+  .tv iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; background: transparent; }
+</style>
+</head>
+<body>
+<div class="tv"><iframe src="jazz-fact-card.html?loop=1&item=0" allowtransparency="true"></iframe></div>
+</body>
+</html>

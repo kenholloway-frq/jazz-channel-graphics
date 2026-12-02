@@ -78,23 +78,19 @@ public repository `kenholloway-frq/jazz-channel-graphics`. The facts are public;
 | Demo over a stand-in picture | `https://kenholloway-frq.github.io/jazz-channel-graphics/demo.html` |
 | The facts it reads | `https://kenholloway-frq.github.io/jazz-channel-graphics/data.json` |
 
-**Right now** Pages serves the `gh-pages` branch, a copy of `site/`. After changing anything in `site/`, publish it
-again from this folder:
+**How it's published.** The job in `.github/workflows/airtable-sync.yml` publishes the site. It runs:
+- on every push to `main`,
+- every 15 minutes,
+- and on demand from the repository's Actions tab (Run workflow).
 
-```bash
-git subtree split --prefix site -b gh-pages && git push origin gh-pages
-```
+Each run copies the facts from Airtable, then publishes `site/`. The settings live in the repository's Settings >
+Secrets and variables > Actions:
+- `AIRTABLE_BASE`: the base id.
+- `AIRTABLE_TOKEN`: the token. Set it from a terminal; it asks for the value without showing it:
+  `~/bin/gh secret set AIRTABLE_TOKEN -R kenholloway-frq/jazz-channel-graphics`
 
-**To switch on the 15-minute Airtable sync:**
-1. Give the GitHub login permission to publish scheduled jobs. This opens a browser page to approve:
-   `gh auth refresh -h github.com -s workflow`
-2. Commit and push `.github/workflows/airtable-sync.yml`. It's in this folder but not in the repository yet.
-3. Add the secrets in the repository's Settings > Secrets and variables > Actions:
-   - `AIRTABLE_TOKEN`
-   - `AIRTABLE_BASE`
-4. Switch Pages to the job: Settings > Pages > Source: **GitHub Actions**.
-
-From then on, the job runs on every push, every 15 minutes, and on demand from the Actions tab (Run workflow).
+Without the token secret, the job publishes the facts already in the repository. A new token (for example, after one
+expires) just needs the same command again.
 
 For production, Frequency-owned hosting (S3 + CloudFront) would replace GitHub. The sync script works the same there.
 

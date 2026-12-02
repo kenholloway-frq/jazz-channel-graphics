@@ -1,0 +1,50 @@
+# Every 15 minutes: copy the facts from Airtable into site/data.json and publish the site folder on GitHub Pages.
+# Needs two repository secrets (Settings > Secrets and variables > Actions): AIRTABLE_TOKEN and AIRTABLE_BASE.
+# Optional repository variables: AIRTABLE_TABLE (default "Facts") and AIRTABLE_VIEW.
+# If Airtable can't be read, nothing is published and the live graphic keeps the last good copy.
+name: Airtable sync and publish
+
+on:
+  push:
+    branches: [main]
+  schedule:
+    - cron: "*/15 * * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Copy facts from Airtable
+        env:
+          AIRTABLE_TOKEN: ${{ secrets.AIRTABLE_TOKEN }}
+          AIRTABLE_BASE: ${{ secrets.AIRTABLE_BASE }}
+          AIRTABLE_TABLE: ${{ vars.AIRTABLE_TABLE || 'Facts' }}
+          AIRTABLE_VIEW: ${{ vars.AIRTABLE_VIEW }}
+        run: |
+          if [ -z "$AIRTABLE_TOKEN" ] || [ -z "$AIRTABLE_BASE" ]; then
+            echo "No Airtable secrets set yet: publishing the copy in the repository."
+          else
+            python3 sync/airtable_sync.py
+          fi
+
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: site
+      - id: deploy
+        uses: actions/deploy-pages@v4

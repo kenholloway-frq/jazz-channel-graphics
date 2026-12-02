@@ -3,6 +3,31 @@
     "label": "JAZZ NOTE",
     "facts": [
       {
+        "subject": "Duke Ellington",
+        "year": "1927",
+        "fact": "His residency at Harlem’s Cotton Club began in 1927. Over his career he wrote more than a thousand compositions."
+      },
+      {
+        "subject": "Dizzy Gillespie",
+        "year": "1953",
+        "fact": "His famous upturned trumpet began as an accident when someone fell on it at a party. He liked the sound, and kept the shape."
+      },
+      {
+        "subject": "Dave Brubeck Quartet",
+        "year": "1959",
+        "fact": "“Take Five” was written by saxophonist Paul Desmond, not Brubeck. It takes its name from its unusual 5/4 time."
+      },
+      {
+        "subject": "Nina Simone",
+        "year": "1954",
+        "fact": "Trained as a classical pianist, she took a stage name so her mother wouldn’t find out she was playing in a bar."
+      },
+      {
+        "subject": "Original Dixieland Jass Band",
+        "year": "1917",
+        "fact": "“Livery Stable Blues”, recorded in New York in 1917, is widely called the first jazz record ever released."
+      },
+      {
         "subject": "Miles Davis",
         "year": "1959",
         "fact": "Kind of Blue was recorded in just two sessions, and it is often called the best-selling jazz album of all time."
@@ -18,9 +43,9 @@
         "fact": "At 17 she entered amateur night at Harlem’s Apollo Theater planning to dance. She sang instead, and won."
       },
       {
-        "subject": "Dizzy Gillespie",
-        "year": "1953",
-        "fact": "His famous upturned trumpet began as an accident when someone fell on it at a party. He liked the sound, and kept the shape."
+        "subject": "Django Reinhardt",
+        "year": "1928",
+        "fact": "After a caravan fire badly burned his left hand, he built a new guitar technique around the two fingers he could still use freely."
       },
       {
         "subject": "John Coltrane",
@@ -28,43 +53,22 @@
         "fact": "A Love Supreme, his four-part suite, was recorded in a single day: 9 December 1964."
       },
       {
-        "subject": "Django Reinhardt",
-        "year": "1928",
-        "fact": "After a caravan fire badly burned his left hand, he built a new guitar technique around the two fingers he could still use freely."
-      },
-      {
-        "subject": "Dave Brubeck Quartet",
-        "year": "1959",
-        "fact": "“Take Five” was written by saxophonist Paul Desmond, not Brubeck. It takes its name from its unusual 5/4 time."
-      },
-      {
-        "subject": "Thelonious Monk",
-        "year": "1944",
-        "fact": "“’Round Midnight” is one of the most recorded standards ever written by a jazz musician."
-      },
-      {
         "subject": "Billie Holiday",
         "year": "1930s",
         "fact": "Saxophonist Lester Young gave her the nickname “Lady Day”. She returned the favour and called him “Prez”."
       },
       {
-        "subject": "Duke Ellington",
-        "year": "1927",
-        "fact": "His residency at Harlem’s Cotton Club began in 1927. Over his career he wrote more than a thousand compositions."
-      },
-      {
-        "subject": "Nina Simone",
-        "year": "1954",
-        "fact": "Trained as a classical pianist, she took a stage name so her mother wouldn’t find out she was playing in a bar."
-      },
-      {
-        "subject": "Original Dixieland Jass Band",
-        "year": "1917",
-        "fact": "“Livery Stable Blues”, recorded in New York in 1917, is widely called the first jazz record ever released."
+        "subject": "Thelonious Monk",
+        "year": "1944",
+        "fact": "“’Round Midnight” is one of the most recorded standards ever written by a jazz musician."
       }
     ]
   },
   "source": {
-    "from": "sample copy (not yet synced from Airtable)"
+    "from": "Airtable",
+    "table": "Facts",
+    "view": null,
+    "facts": 12,
+    "leftOut": 0
   }
 }

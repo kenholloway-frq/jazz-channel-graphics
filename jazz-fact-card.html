@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=1920, height=1080">
+<title>Jazz note</title>
+<!--
+  Jazz note card (Frequency Studio: Dynamic Overlay, HTML, 1920 x 1080). 12 s, bottom left, inside title-safe.
+  A jazz fact read from data.json (jazz.facts), which the Airtable sync keeps up to date. A different fact on each play.
+  Each fact has a subject ("Miles Davis"), an optional year and the fact itself (up to 170 characters, shrinks to fit
+  three lines).
+  Motion: a brass bar rises, the card wipes open, the label and year track in, the subject rises letter by letter, the
+  fact follows word by word, and a record slides out of the card like a sleeve and turns through the hold. The exit
+  reverses it, faster, and the graphic ends fully clear.
+-->
+<link rel="stylesheet" href="assets/jazz.css">
+<script src="assets/stage.js"></script>
+<script src="assets/defaults.js"></script>
+</head>
+<body>
+<script>
+FQ.stage({
+  id: 'jazz-fact-card', duration: 12, markers: { hold: 1.8, out: 10.8 }, defaults: window.FQ_DEFAULTS,
+  fonts: ['700 48px "Playfair Display"', '400 28px "Archivo"', '600 15px "Archivo"'],
+  setup(data, root) {
+    const { el, kf, env, prog, split, sweep, fit, pick } = FQ;
+    const F = 1 / 30;
+    const D = data.jazz || {};
+    const item = pick(D.facts) || { subject: 'Jazz', year: '', fact: 'Stay tuned for more great jazz.' };
+
+    // ---- text first: the card's height follows the fact (one to three lines) ----
+    const W = 920, BAR = 8, PAD = 36, TX = 96 + BAR + PAD, TW = W - BAR - PAD - 40;
+    const fact = el('div', { class: 't fact', text: item.fact || '', style: { left: TX + 'px', top: '0', width: TW + 'px' } }, root);
+    // three lines at most: shrink from 28 px (lines 36 px apart) down to 22 px if a fact is long
+    let size = 28, lh = 36;
+    for (; size >= 22; size--) { lh = Math.round(size * 1.3); fact.style.fontSize = size + 'px'; fact.style.lineHeight = lh + 'px'; fact.style.height = lh * 3 + 'px'; if (fact.scrollHeight <= fact.clientHeight + 1) break; }
+    fact.style.height = 'auto';
+    const lines = Math.max(1, Math.min(3, Math.round(fact.scrollHeight / lh)));
+    fact.style.height = lh * lines + 'px';
+
+    // ---- geometry (title-safe: x 96-1824, y 54-1026; the shadow stays inside it) ----
+    const H = 132 + lh * lines + 30, X = 96, Y = 1026 - 30 - H;
+    fact.style.top = Y + 132 + 'px';
+    const R = 112, RCX = X + W + 28, RCY = Y + H / 2, TUCK = 190;  // record peeks ~140 px out of the card's right edge
+    root.removeChild(fact); // re-added above the card below
+
+    // ---- record (behind the card) ----
+    const svg = el('svg:svg', { width: 1920, height: 1080, viewBox: '0 0 1920 1080', class: 'abs', style: 'left:0;top:0;overflow:visible' }, root);
+    svg.innerHTML = `<defs>
+      <linearGradient id="sheen" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity=".22"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+    </defs>`;
+    // the record only exists outside the card's right edge, so it seems to slide out of the card like a sleeve
+    el('svg:clipPath', { id: 'sleeve', clipPathUnits: 'userSpaceOnUse' }, svg.querySelector('defs')).appendChild(el('svg:rect', { x: X + W - 1, y: 0, width: 1920, height: 1080 }));
+    const recClip = el('svg:g', { 'clip-path': 'url(#sleeve)' }, svg);
+    const rec = el('svg:g', { style: 'filter: drop-shadow(0 6px 10px rgba(0,0,0,.5))' }, recClip);
+    const disc = el('svg:g', {}, rec);
+    el('svg:circle', { cx: 0, cy: 0, r: R - 0.75, fill: '#0A090D', stroke: '#3B3542', 'stroke-width': 1.5 }, disc);
+    for (let r = 46; r <= R - 5; r += 4) el('svg:circle', { cx: 0, cy: 0, r, fill: 'none', stroke: '#2A2631', 'stroke-width': r % 20 === 6 ? 1.6 : 0.8 }, disc);
+    el('svg:circle', { cx: 0, cy: 0, r: 38, fill: 'var(--brass)' }, disc);
+    el('svg:circle', { cx: 0, cy: 0, r: 30, fill: 'none', stroke: '#16121D', 'stroke-opacity': 0.35, 'stroke-width': 1.5 }, disc);
+    el('svg:rect', { x: 12, y: -2, width: 15, height: 4, rx: 2, fill: '#16121D', 'fill-opacity': 0.55 }, disc);   // the mark that shows it turning
+    el('svg:circle', { cx: 0, cy: 0, r: 4, fill: '#16121D' }, disc);
+    // light catches the grooves in two fixed bands while the disc turns underneath
+    const sheen = el('svg:g', { opacity: 0.55 }, rec);
+    el('svg:path', { d: `M0,0 L${R * Math.cos(-0.95)},${R * Math.sin(-0.95)} A${R},${R} 0 0 1 ${R * Math.cos(-0.55)},${R * Math.sin(-0.55)} Z`, fill: 'url(#sheen)' }, sheen);
+    el('svg:path', { d: `M0,0 L${R * Math.cos(2.19)},${R * Math.sin(2.19)} A${R},${R} 0 0 1 ${R * Math.cos(2.59)},${R * Math.sin(2.59)} Z`, fill: 'url(#sheen)' }, sheen);
+
+    // ---- card: the shadow sits on a wrapper so the wipe doesn't clip it away ----
+    const shadow = el('div', { class: 'abs', style: { left: X + 'px', top: Y + 'px', width: W + 'px', height: H + 'px', filter: 'drop-shadow(0 8px 14px rgba(0,0,0,.45))' } }, root);
+    const plate = el('div', { class: 'abs', style: { left: BAR + 'px', top: '0', width: W - BAR + 'px', height: H + 'px', borderRadius: '0 6px 6px 0',
+      background: 'linear-gradient(100deg, rgba(27,22,35,.93), rgba(11,9,15,.93))', boxShadow: 'inset 0 1px 0 rgba(244,235,220,.10)' } }, shadow);
+    const bar = el('div', { class: 'abs', style: { left: X + 'px', top: Y + 'px', width: BAR + 'px', height: H + 'px', background: 'var(--brass)', transformOrigin: '50% 100%' } }, root);
+
+    // ---- text ----
+    const row = el('div', { class: 't label', style: { left: TX + 'px', top: Y + 32 + 'px', display: 'flex', alignItems: 'center' } }, root);
+    const label = el('span', { text: (D.label || 'JAZZ NOTE').toUpperCase() }, row);
+    const rule = el('span', { style: { display: item.year ? 'inline-block' : 'none', height: '2px', background: 'var(--brass)', margin: '0 14px 0 10px', width: '0px' } }, row);
+    const year = el('span', { text: item.year || '', style: { color: 'var(--cream)' } }, row);
+
+    const subject = el('div', { class: 't subject', text: item.subject || '', style: { left: TX + 'px', top: Y + 60 + 'px', width: TW + 'px', height: '62px', lineHeight: '62px' } }, root);
+    fit(subject, 50, 34);
+    const chars = split(subject, 'chars');
+
+    root.appendChild(fact);
+    const words = split(fact, 'words');
+
+    return {
+      draw(t, T) {
+        const O = T.OUT, END = T.END;
+        // bar rises first, drops last
+        bar.style.transform = `scaleY(${kf(t, [[0, 0, 'outExpo'], [14 * F, 1, 'hold'], [O + 22 * F, 1, 'inQuart'], [O + 34 * F, 0]])})`;
+        // card wipes open left to right, closes right to left
+        const open = t < O ? prog(t, 4 * F, 22 * F, 'outExpo') : 1 - prog(t, O + 12 * F, 18 * F, 'exit');
+        plate.style.clipPath = `inset(0 ${(1 - open) * 100}% 0 0)`;
+        shadow.style.opacity = open > 0 ? 1 : 0;
+        // label + year track in
+        const lo = env(t, 14 * F, 10 * F, O + 4 * F, 8 * F);
+        label.style.opacity = lo; year.style.opacity = env(t, 22 * F, 10 * F, O + 4 * F, 8 * F);
+        row.style.letterSpacing = (0.28 + 0.22 * (1 - prog(t, 14 * F, 16 * F, 'outQuint'))) + 'em';
+        rule.style.width = (t < O ? 28 * prog(t, 18 * F, 14 * F, 'outQuart') : 28 * (1 - prog(t, O + 2 * F, 8 * F, 'inQuart'))) + 'px';
+        // subject rises letter by letter
+        if (t < O) sweep(chars, t, 18 * F, 22 * F, (s, p) => { s.style.opacity = p; s.style.transform = `translateY(${(1 - p) * 26}px)`; });
+        else { const p = 1 - prog(t, O + 2 * F, 10 * F, 'inQuart'); chars.forEach((s) => { s.style.opacity = p; s.style.transform = `translateY(${(1 - p) * 14}px)`; }); }
+        // fact follows word by word
+        if (t < O) sweep(words, t, 30 * F, 26 * F, (s, p) => { s.style.opacity = p; s.style.transform = `translateY(${(1 - p) * 12}px)`; }, { band: 0.3, e: 'outCubic' });
+        else { const p = 1 - prog(t, O, 8 * F, 'inCubic'); words.forEach((s) => { s.style.opacity = p; s.style.transform = `translateY(${(1 - p) * 8}px)`; }); }
+        // record slides out of the card and turns (one turn every 3 s); it is back inside before the card closes
+        const slide = t < O ? prog(t, 26 * F, 26 * F, 'outQuint') : 1 - prog(t, O, 12 * F, 'inQuart');
+        rec.setAttribute('transform', `translate(${RCX - TUCK * (1 - slide)} ${RCY})`);
+        rec.style.visibility = t > 24 * F && t < O + 12 * F ? 'visible' : 'hidden';
+        disc.setAttribute('transform', `rotate(${(t * 120) % 360})`);
+      },
+    };
+  },
+});
+</script>
+</body>
+</html>

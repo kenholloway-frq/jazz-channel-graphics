@@ -1,0 +1,2 @@
+Playfair Display (Claus Eggers Sørensen) and Archivo (Omnibus-Type) are licensed under the SIL Open Font License 1.1,
+which permits bundling and redistribution. Files are the Latin subsets served by Google Fonts.

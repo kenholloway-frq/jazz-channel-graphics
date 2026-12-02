@@ -1,0 +1,19 @@
+/* Jazz channel HTML graphics: fonts (Playfair Display and Archivo, both SIL Open Font License) and base styles. */
+@font-face { font-family: 'Playfair Display'; font-style: normal; font-weight: 700; font-display: block; src: url(fonts/playfair-bold.woff2) format('woff2'); }
+@font-face { font-family: 'Archivo'; font-style: normal; font-weight: 400; font-display: block; src: url(fonts/archivo-400.woff2) format('woff2'); }
+@font-face { font-family: 'Archivo'; font-style: normal; font-weight: 600; font-display: block; src: url(fonts/archivo-600.woff2) format('woff2'); }
+
+:root {
+  --plate: #16121D;
+  --plate-deep: #0B090F;
+  --brass: #D3A34E;
+  --cream: #F4EBDC;
+  --muted: #B9AE9D;
+}
+html, body { margin: 0; padding: 0; background: transparent; overflow: hidden; width: 100%; height: 100%; }
+body { font-family: 'Archivo', sans-serif; color: var(--cream); -webkit-font-smoothing: antialiased; text-rendering: geometricPrecision; }
+.abs { position: absolute; }
+.t { position: absolute; margin: 0; white-space: nowrap; line-height: 1; }
+.label { font-weight: 600; font-size: 15px; letter-spacing: 0.28em; color: var(--brass); }
+.subject { font-family: 'Playfair Display', serif; font-weight: 700; color: var(--cream); overflow: hidden; }
+.fact { font-weight: 400; color: var(--cream); white-space: normal; overflow: hidden; }
